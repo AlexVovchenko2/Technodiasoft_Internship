@@ -21,7 +21,7 @@ def run_cli():
         try:
             query = input("Поисковый запрос: ").strip()
 
-            if query.lower() in ["exit", "quit", "й", "выход"]:
+            if query.lower() == "exit":
                 print("До свидания!")
                 break
 
@@ -30,7 +30,19 @@ def run_cli():
                 continue
 
             if query.lower() == "list":
-                print("Источники:", tool.listSources())
+                print("\nСПИСОК ИСТОЧНИКОВ И ТАБЛИЦ:\n")
+                for source_id in tool.listSources():
+                    connector = tool.connectors[source_id]
+                    tables = connector.list_tables()
+                    table_count = len(tables)
+                    
+                    print(f"{source_id}  ({table_count} таблиц)")
+                    if table_count > 0:
+                        for table in tables:
+                            print(f"   - {table}")
+                    else:
+                        print("(таблиц нет)")
+                print()
                 continue
 
             if query.lower().startswith("schema "):
